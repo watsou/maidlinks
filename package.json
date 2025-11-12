@@ -1,0 +1,75 @@
+{
+  "name": "domestic-helper-platform",
+  "version": "1.0.0",
+  "description": "外傭中介平台 - 連接僱主與外傭的專業平台",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm start",
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "cd server && npm run build",
+    "build:client": "cd client && npm run build",
+    "build:uat": "set NODE_ENV=uat && npm run build",
+    "start": "npm run start:server",
+    "start:server": "cd server && npm start",
+    "start:client": "cd client && npm start",
+    "start:uat": "set NODE_ENV=uat && pm2 start ecosystem.config.js --env uat",
+    "test": "npm run test:server && npm run test:client",
+    "test:server": "cd server && npm test",
+    "test:client": "cd client && npm test",
+    "test:uat": "scripts\\test-uat.cmd",
+    "lint": "npm run lint:server && npm run lint:client",
+    "lint:server": "cd server && npm run lint",
+    "lint:client": "cd client && npm run lint",
+    "migrate": "cd server && npm run migrate",
+    "migrate:uat": "set NODE_ENV=uat && cd server && npm run migrate",
+    "seed": "cd server && npm run seed",
+    "seed:uat": "set NODE_ENV=uat && cd server && npm run seed",
+    "deploy:uat": "scripts\\deploy-uat.cmd",
+    "deploy:uat:simple": "deploy-uat-simple.cmd",
+    "test:uat:deployment": "test-uat-deployment.cmd",
+    "docker:build": "docker-compose -f docker-compose.uat.yml build",
+    "docker:up": "docker-compose -f docker-compose.uat.yml up -d",
+    "docker:down": "docker-compose -f docker-compose.uat.yml down",
+    "docker:logs": "docker-compose -f docker-compose.uat.yml logs -f",
+    "health:check": "curl -f http://localhost:3001/api/health",
+    "setup:uat": "npm install && npm run build:uat && npm run migrate:uat",
+    "clean": "if exist server\\dist rmdir /s /q server\\dist && if exist client\\build rmdir /s /q client\\build",
+    "install:all": "cd server && npm install && cd .. && cd client && npm install && cd .."
+  },
+  "keywords": [
+    "domestic-helper",
+    "platform",
+    "employment",
+    "matching",
+    "nodejs",
+    "react",
+    "postgresql"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/domestic-helper-platform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/domestic-helper-platform/issues"
+  },
+  "homepage": "https://github.com/your-username/domestic-helper-platform#readme",
+  "dependencies": {
+    "aws-sdk": "^2.1692.0",
+    "bcrypt": "^6.0.0",
+    "compression": "^1.8.1",
+    "express-rate-limit": "^8.2.1",
+    "sharp": "^0.34.5",
+    "uuid": "^13.0.0"
+  }
+}

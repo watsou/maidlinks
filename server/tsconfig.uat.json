@@ -1,0 +1,31 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "strictFunctionTypes": false,
+    "strictPropertyInitialization": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
+  },
+  "include": [
+    "src/index.ts",
+    "src/index.uat.ts",
+    "src/config/**/*",
+    "src/models/User.ts",
+    "src/models/HelperProfile.ts",
+    "src/models/EmployerProfile.ts",
+    "src/utils/validation.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "**/*.test.ts",
+    "**/__tests__/**",
+    "src/index.enhanced.ts",
+    "src/index.mock.ts",
+    "src/index.complete.ts",
+    "src/examples/**",
+    "src/test-*.ts"
+  ]
+}

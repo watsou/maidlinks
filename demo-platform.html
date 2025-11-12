@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>外傭中介平台 - 演示版本</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 導航欄 -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-blue-600">外傭中介平台</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showLogin()" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">登入</button>
+                    <button onclick="showRegister()" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">註冊</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容區域 -->
+    <div id="main-content" class="max-w-7xl mx-auto py-6 px-4">
+        <!-- 首頁 -->
+        <div id="homepage" class="fade-in">
+            <div class="text-center py-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">找到最適合的外傭服務</h2>
+                <p class="text-xl text-gray-600 mb-8">無需密碼，使用 WhatsApp 驗證碼快速登入</p>
+                <div class="space-x-4">
+                    <button onclick="showRegister()" class="px-8 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-lg">立即開始</button>
+                    <button onclick="showDemo()" class="px-8 py-3 border border-blue-600 text-blue-600 rounded-md hover:bg-blue-50 text-lg">查看演示</button>
+                </div>
+            </div>
+
+            <!-- 功能特色 -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">無密碼登入</h3>
+                    <p class="text-gray-600 text-sm">使用 WhatsApp 驗證碼登入，更安全便利</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">智能搜尋</h3>
+                    <p class="text-gray-600 text-sm">多重篩選條件，快速找到最適合的外傭</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">身份驗證</h3>
+                    <p class="text-gray-600 text-sm">OCR 自動識別證件，確保身份真實可靠</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">即時通訊</h3>
+                    <p class="text-gray-600 text-sm">平台內安全通訊，保護雙方隱私</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 註冊頁面 -->
+        <div id="register-page" class="hidden fade-in">
+            <div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-2xl font-bold text-center mb-6">建立新帳戶</h2>
+                
+                <!-- 用戶類型選擇 -->
+                <div class="mb-6">
+                    <p class="text-sm text-gray-600 mb-4">選擇您的身份類型</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="selectUserType('employer')" id="employer-btn" class="p-4 border-2 border-gray-200 rounded-lg hover:border-blue-500 transition-colors">
+                            <div class="text-center">
+                                <div class="text-lg font-semibold">僱主</div>
+                                <div class="text-xs text-gray-500">尋找外傭服務</div>
+                            </div>
+                        </button>
+                        <button onclick="selectUserType('helper')" id="helper-btn" class="p-4 border-2 border-gray-200 rounded-lg hover:border-blue-500 transition-colors">
+                            <div class="text-center">
+                                <div class="text-lg font-semibold">外傭</div>
+                                <div class="text-xs text-gray-500">提供家庭服務</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 電話號碼輸入 -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">電話號碼</label>
+                    <input type="tel" id="phone-input" placeholder="+852 1234 5678" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <button onclick="sendVerificationCode()" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700">發送驗證碼</button>
+                
+                <div class="text-center mt-4">
+                    <button onclick="showLogin()" class="text-blue-600 hover:text-blue-500">已有帳戶？立即登入</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 驗證碼頁面 -->
+        <div id="verification-page" class="hidden fade-in">
+            <div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-2xl font-bold text-center mb-6">輸入驗證碼</h2>
+                <p class="text-center text-gray-600 mb-6">我們已發送 6 位數驗證碼到<br><span id="phone-display" class="font-medium"></span></p>
+                
+                <div class="mb-6">
+                    <input type="text" id="verification-code" placeholder="000000" maxlength="6" class="w-full px-3 py-2 border border-gray-300 rounded-md text-center text-2xl tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <button onclick="verifyCode()" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 mb-4">確認驗證碼</button>
+                
+                <div class="text-center">
+                    <p class="text-sm text-gray-600 mb-2">驗證碼將在 <span id="countdown">5:00</span> 後過期</p>
+                    <button onclick="resendCode()" id="resend-btn" class="text-blue-600 hover:text-blue-500 disabled:text-gray-400" disabled>重新發送驗證碼</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 儀表板 -->
+        <div id="dashboard" class="hidden fade-in">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">歡迎回來！</h2>
+                <p class="text-gray-600">您已成功登入外傭中介平台</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-semibold text-gray-900 mb-2">搜尋外傭</h3>
+                    <p class="text-gray-600 text-sm mb-4">使用智能篩選找到最適合的外傭</p>
+                    <button onclick="showSearch()" class="text-blue-600 hover:text-blue-500">開始搜尋 →</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-semibold text-gray-900 mb-2">我的聯繫</h3>
+                    <p class="text-gray-600 text-sm mb-4">查看已聯繫的外傭和對話記錄</p>
+                    <button class="text-blue-600 hover:text-blue-500">查看聯繫 →</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-semibold text-gray-900 mb-2">帳戶設定</h3>
+                    <p class="text-gray-600 text-sm mb-4">管理個人資訊和偏好設定</p>
+                    <button class="text-blue-600 hover:text-blue-500">前往設定 →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 搜尋頁面 -->
+        <div id="search-page" class="hidden fade-in">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">搜尋外傭</h2>
+                <p class="text-gray-600">使用篩選條件找到最適合的外傭</p>
+            </div>
+
+            <div class="grid lg:grid-cols-4 gap-6">
+                <!-- 篩選側邊欄 -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-semibold text-gray-900 mb-4">篩選條件</h3>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">國籍</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                                <option>所有國籍</option>
+                                <option>菲律賓</option>
+                                <option>印尼</option>
+                                <option>緬甸</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">年齡範圍</label>
+                            <div class="flex space-x-2">
+                                <input type="number" placeholder="最小" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                                <input type="number" placeholder="最大" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                            </div>
+                        </div>
+
+                        <button onclick="searchHelpers()" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700">搜尋</button>
+                    </div>
+                </div>
+
+                <!-- 搜尋結果 -->
+                <div class="lg:col-span-3">
+                    <div id="search-results" class="grid md:grid-cols-2 gap-6">
+                        <!-- 搜尋結果將在這裡顯示 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUserType = null;
+        let currentPhone = null;
+
+        // 顯示不同頁面
+        function showPage(pageId) {
+            const pages = ['homepage', 'register-page', 'verification-page', 'dashboard', 'search-page'];
+            pages.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        function showLogin() {
+            showRegister(); // 簡化演示，登入和註冊使用同一個頁面
+        }
+
+        function showRegister() {
+            showPage('register-page');
+        }
+
+        function showDemo() {
+            alert('🎭 外傭中介平台演示\\n\\n✨ 主要功能：\\n• 無密碼 WhatsApp 驗證登入\\n• 智能搜尋和匹配\\n• 即時通訊功能\\n• OCR 身份驗證\\n• 響應式設計\\n\\n🚀 後端伺服器正在運行中！\\n📱 請體驗註冊和登入流程');
+        }
+
+        // 選擇用戶類型
+        function selectUserType(type) {
+            currentUserType = type;
+            
+            // 重置按鈕樣式
+            document.getElementById('employer-btn').className = 'p-4 border-2 border-gray-200 rounded-lg hover:border-blue-500 transition-colors';
+            document.getElementById('helper-btn').className = 'p-4 border-2 border-gray-200 rounded-lg hover:border-blue-500 transition-colors';
+            
+            // 高亮選中的按鈕
+            document.getElementById(type + '-btn').className = 'p-4 border-2 border-blue-500 bg-blue-50 rounded-lg transition-colors';
+        }
+
+        // 發送驗證碼
+        function sendVerificationCode() {
+            const phone = document.getElementById('phone-input').value;
+            
+            if (!phone) {
+                alert('請輸入電話號碼');
+                return;
+            }
+            
+            if (!currentUserType) {
+                alert('請選擇用戶類型');
+                return;
+            }
+            
+            currentPhone = phone;
+            document.getElementById('phone-display').textContent = phone;
+            
+            alert('✅ 驗證碼發送成功！\\n\\n📱 在實際應用中，系統會：\\n1. 透過 WhatsApp Business API 發送驗證碼\\n2. 驗證碼有效期 5 分鐘\\n3. 支援重新發送功能\\n\\n🎯 演示用驗證碼：123456');
+            
+            showPage('verification-page');
+            startCountdown();
+        }
+
+        // 開始倒數計時
+        function startCountdown() {
+            let timeLeft = 300; // 5 分鐘
+            const countdownElement = document.getElementById('countdown');
+            const resendBtn = document.getElementById('resend-btn');
+            
+            resendBtn.disabled = true;
+            
+            const countdownTimer = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                countdownElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdownTimer);
+                    countdownElement.textContent = '已過期';
+                    resendBtn.disabled = false;
+                }
+                
+                timeLeft--;
+            }, 1000);
+        }
+
+        // 驗證碼驗證
+        function verifyCode() {
+            const code = document.getElementById('verification-code').value;
+            
+            if (!code) {
+                alert('請輸入驗證碼');
+                return;
+            }
+            
+            if (code === '123456') {
+                alert('🎉 驗證成功！歡迎加入外傭中介平台');
+                showDashboard();
+            } else {
+                alert('❌ 驗證碼錯誤，請重新輸入\\n\\n💡 提示：演示用驗證碼是 123456');
+            }
+        }
+
+        // 重新發送驗證碼
+        function resendCode() {
+            alert('📱 驗證碼已重新發送！\\n\\n🎯 演示用驗證碼：123456');
+            startCountdown();
+        }
+
+        // 顯示儀表板
+        function showDashboard() {
+            showPage('dashboard');
+        }
+
+        // 顯示搜尋頁面
+        function showSearch() {
+            showPage('search-page');
+            searchHelpers(); // 自動載入一些結果
+        }
+
+        // 搜尋外傭
+        function searchHelpers() {
+            const resultsContainer = document.getElementById('search-results');
+            
+            // 模擬搜尋結果
+            const mockResults = [
+                {
+                    name: 'Maria Santos',
+                    nationality: '菲律賓',
+                    age: 28,
+                    experience: '3年',
+                    skills: ['煮飯', '清潔', '照顧小孩'],
+                    replyRate: 95
+                },
+                {
+                    name: 'Siti Nurhaliza',
+                    nationality: '印尼',
+                    age: 32,
+                    experience: '5年',
+                    skills: ['煮飯', '清潔', '照顧長者'],
+                    replyRate: 88
+                },
+                {
+                    name: 'Thida Aung',
+                    nationality: '緬甸',
+                    age: 25,
+                    experience: '2年',
+                    skills: ['清潔', '洗衣', '照顧小孩'],
+                    replyRate: 92
+                }
+            ];
+            
+            resultsContainer.innerHTML = mockResults.map(helper => `
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-2xl">👩</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">${helper.name}</h3>
+                            <p class="text-sm text-gray-600">${helper.nationality} • ${helper.age}歲</p>
+                            <p class="text-sm text-gray-600">經驗：${helper.experience}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-700 mb-2">專長技能：</p>
+                        <div class="flex flex-wrap gap-2">
+                            ${helper.skills.map(skill => `<span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">${skill}</span>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="text-sm">
+                            <span class="text-gray-600">回覆率：</span>
+                            <span class="font-semibold text-green-600">${helper.replyRate}%</span>
+                        </div>
+                        <button onclick="contactHelper('${helper.name}')" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm">聯繫</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 聯繫外傭
+        function contactHelper(name) {
+            alert(`💬 聯繫 ${name}\\n\\n📱 在實際應用中，這裡會：\\n1. 開啟即時通訊視窗\\n2. 發送初步問候訊息\\n3. 記錄聯繫歷史\\n4. 更新回覆率統計\\n\\n🔗 後端 API 正在處理中...`);
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 自動聚焦到驗證碼輸入框
+            document.getElementById('verification-code').addEventListener('input', function(e) {
+                if (e.target.value.length === 6) {
+                    // 自動驗證
+                    setTimeout(() => verifyCode(), 500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
